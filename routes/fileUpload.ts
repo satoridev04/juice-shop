@@ -31,7 +31,7 @@ async function extractZipBuffer (buffer: Buffer) {
     const absolutePath = path.resolve('uploads/complaints/' + fileName)
     challengeUtils.solveIf(challenges.fileWriteChallenge, () => { return absolutePath === path.resolve('ftp/legal.md') })
     if (absolutePath.includes(path.resolve('.'))) {
-      await pipeline(entry.stream(), fs.createWriteStream('uploads/complaints/' + fileName))
+      await pipeline(entry.stream(), fs.createWriteStream((() => { const __jssArchiveRoot = path.resolve('uploads/complaints/'); const __jssArchiveName = String(fileName).replace(/\\/g, '/'); const __jssArchiveTarget = path.resolve(__jssArchiveRoot, __jssArchiveName); const __jssArchiveRelative = path.relative(__jssArchiveRoot, __jssArchiveTarget); if (__jssArchiveName.includes('\0') || __jssArchiveRelative === '..' || __jssArchiveRelative.startsWith('..' + path.sep) || path.isAbsolute(__jssArchiveRelative)) throw new Error('invalid archive entry'); return __jssArchiveTarget; })()))
     }
   }
 }
